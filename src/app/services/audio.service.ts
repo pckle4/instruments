@@ -197,6 +197,10 @@ export class AudioService {
 
   public noteOn(note: number) {
      if (!this.isReady) return;
+     if (this.context && this.context.state === 'suspended') {
+         this.context.resume();
+     }
+     
      const i = note + this.octaveMap[this.currentOctave];
      if (i >= 0 && i < this.sourceNodes.length) {
          if (this.sourceNodeState[i] === 0) {

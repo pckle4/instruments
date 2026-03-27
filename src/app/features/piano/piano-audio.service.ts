@@ -90,6 +90,11 @@ export class PianoAudioService {
   public noteOn(note: number, velocity: number = 100) {
     if (!this.context || !this.masterGain) return;
     
+    // Explicitly resume audio context during gesture to satisfy strict mobile browser constraints (e.g. iOS Safari)
+    if (this.context.state === 'suspended') {
+        this.context.resume();
+    }
+    
     // If note is already playing, re-strike it by releasing first
     if (this.activeNotes.has(note)) {
         this.noteOff(note);
